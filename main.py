@@ -6,11 +6,16 @@ LINE = "That 6 p.m. Friday 'quick question' took my whole weekend, so here's my 
 
 assert 1 <= len(LINE) <= 200 and "\n" not in LINE
 
-def main():
+def draft_unsent_reply():
+    # Typed, stared at, and — for once — actually filed somewhere.
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE, len(LINE))
+    draft_path = "/output/entry.txt"
+    with open(draft_path, "w", encoding="utf-8") as draft:
+        draft.write(LINE)
+    print(f"unsent reply archived at {len(LINE)} characters")
+
+def main():
+    draft_unsent_reply()
 
 if __name__ == "__main__":
     main()
